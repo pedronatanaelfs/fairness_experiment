@@ -1,0 +1,27 @@
+# Conda environment name
+name: fairness_experiment
+
+# Sources used to resolve Conda packages
+channels:
+  - conda-forge
+
+dependencies:
+  # Python interpreter version
+  - python=3.11
+
+  # Graphviz executable used to render network diagrams
+  - graphviz
+
+  # Package installer used for pip dependencies
+  - pip
+
+  # Packages installed through pip inside the Conda environment
+  - pip:
+      # Water distribution network modeling and hydraulic simulation
+      - wntr
+
+      # Compatibility utilities required by the installed WNTR release
+      - six
+
+      # Evolutionary multi-objective optimization (NSGA-II, NSGA-III)
+      - pymoo==0.6.1.5

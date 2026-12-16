@@ -1,0 +1,262 @@
+{
+  "created_utc": "2026-12-14T14:29:42.950826+00:00",
+  "pilot_campaign": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z",
+  "scenarios": [
+    "reference",
+    "redistribute_B3_6",
+    "redistribute_A3_B3_6",
+    "redistribute_B3_8"
+  ],
+  "rows_before_dedup": 18620,
+  "unique_chromosomes": 13544,
+  "new_simulations": 0,
+  "new_evaluation_seconds": 0.0,
+  "confirmation_runs_used": false,
+  "sources": [
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/screen/reference/evaluated_candidates.csv",
+      "kind": "small_screen",
+      "scenario": "reference",
+      "tank_feasible_rows": 44,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/reference/nsga2_baseline_seed1/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "reference",
+      "mode": "baseline",
+      "seed": 1,
+      "tank_feasible_rows": 719,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/reference/nsga2_baseline_seed2/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "reference",
+      "mode": "baseline",
+      "seed": 2,
+      "tank_feasible_rows": 738,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/reference/nsga2_baseline_seed3/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "reference",
+      "mode": "baseline",
+      "seed": 3,
+      "tank_feasible_rows": 741,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/reference/nsga2_search_floors_seed1/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "reference",
+      "mode": "search_floors",
+      "seed": 1,
+      "tank_feasible_rows": 719,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/reference/nsga2_search_floors_seed2/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "reference",
+      "mode": "search_floors",
+      "seed": 2,
+      "tank_feasible_rows": 738,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/reference/nsga2_search_floors_seed3/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "reference",
+      "mode": "search_floors",
+      "seed": 3,
+      "tank_feasible_rows": 741,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/screen/redistribute_B3_6/evaluated_candidates.csv",
+      "kind": "small_screen",
+      "scenario": "redistribute_B3_6",
+      "tank_feasible_rows": 44,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_6/nsga2_baseline_seed1/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_6",
+      "mode": "baseline",
+      "seed": 1,
+      "tank_feasible_rows": 770,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_6/nsga2_baseline_seed2/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_6",
+      "mode": "baseline",
+      "seed": 2,
+      "tank_feasible_rows": 767,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_6/nsga2_baseline_seed3/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_6",
+      "mode": "baseline",
+      "seed": 3,
+      "tank_feasible_rows": 757,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_6/nsga2_search_floors_seed1/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_6",
+      "mode": "search_floors",
+      "seed": 1,
+      "tank_feasible_rows": 794,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_6/nsga2_search_floors_seed2/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_6",
+      "mode": "search_floors",
+      "seed": 2,
+      "tank_feasible_rows": 794,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_6/nsga2_search_floors_seed3/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_6",
+      "mode": "search_floors",
+      "seed": 3,
+      "tank_feasible_rows": 792,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/screen/redistribute_A3_B3_6/evaluated_candidates.csv",
+      "kind": "small_screen",
+      "scenario": "redistribute_A3_B3_6",
+      "tank_feasible_rows": 44,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_A3_B3_6/nsga2_baseline_seed1/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_A3_B3_6",
+      "mode": "baseline",
+      "seed": 1,
+      "tank_feasible_rows": 777,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_A3_B3_6/nsga2_baseline_seed2/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_A3_B3_6",
+      "mode": "baseline",
+      "seed": 2,
+      "tank_feasible_rows": 781,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_A3_B3_6/nsga2_baseline_seed3/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_A3_B3_6",
+      "mode": "baseline",
+      "seed": 3,
+      "tank_feasible_rows": 777,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_A3_B3_6/nsga2_search_floors_seed1/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_A3_B3_6",
+      "mode": "search_floors",
+      "seed": 1,
+      "tank_feasible_rows": 793,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_A3_B3_6/nsga2_search_floors_seed2/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_A3_B3_6",
+      "mode": "search_floors",
+      "seed": 2,
+      "tank_feasible_rows": 794,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_A3_B3_6/nsga2_search_floors_seed3/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_A3_B3_6",
+      "mode": "search_floors",
+      "seed": 3,
+      "tank_feasible_rows": 790,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/screen/redistribute_B3_8/evaluated_candidates.csv",
+      "kind": "small_screen",
+      "scenario": "redistribute_B3_8",
+      "tank_feasible_rows": 44,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_8/nsga2_baseline_seed1/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_8",
+      "mode": "baseline",
+      "seed": 1,
+      "tank_feasible_rows": 768,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_8/nsga2_baseline_seed2/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_8",
+      "mode": "baseline",
+      "seed": 2,
+      "tank_feasible_rows": 763,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_8/nsga2_baseline_seed3/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_8",
+      "mode": "baseline",
+      "seed": 3,
+      "tank_feasible_rows": 752,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_8/nsga2_search_floors_seed1/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_8",
+      "mode": "search_floors",
+      "seed": 1,
+      "tank_feasible_rows": 794,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_8/nsga2_search_floors_seed2/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_8",
+      "mode": "search_floors",
+      "seed": 2,
+      "tank_feasible_rows": 794,
+      "new_simulations": 0
+    },
+    {
+      "path": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z/runs/redistribute_B3_8/nsga2_search_floors_seed3/evaluated_candidates.csv",
+      "kind": "pilot_medium_archive",
+      "scenario": "redistribute_B3_8",
+      "mode": "search_floors",
+      "seed": 3,
+      "tank_feasible_rows": 791,
+      "new_simulations": 0
+    }
+  ],
+  "note": "Calibration reuses completed small screens and pilot medium archives. It is independent of any later confirmation search. Synthetic utilities are assumed experimental inputs, not elicited stakeholder preferences."
+}

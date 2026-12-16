@@ -1,0 +1,437 @@
+{
+  "experiment": {
+    "name": "water_fairness",
+    "description": "Preference-guided multi-DM optimization with fairness protection.",
+    "instance": "large",
+    "instance_description": "Half-hourly pump decisions and one position per valve for the whole horizon."
+  },
+  "simulation": {
+    "_comments": {
+      "duration_hours": "Total simulation duration, in hours.",
+      "hydraulic_timestep_minutes": "Nominal time interval between hydraulic calculations, in minutes. The simulator may shorten this interval to handle events.",
+      "report_timestep_minutes": "Time interval between recorded simulation results, in minutes.",
+      "demand_pattern_timestep_minutes": "Time interval between successive demand pattern multipliers, in minutes.",
+      "pump_decision_block_hours": "Duration of each scheduling block for the pump permission decision, in hours."
+    },
+    "duration_hours": 24,
+    "hydraulic_timestep_minutes": 15,
+    "report_timestep_minutes": 15,
+    "demand_pattern_timestep_minutes": 60,
+    "pump_decision_block_hours": 0.5
+  },
+  "network": {
+    "_comments": {
+      "reservoir": "Water source with a prescribed hydraulic head.",
+      "junctions": "Consumption nodes and their physical properties.",
+      "pipes": "Connections that convey water between network nodes."
+    },
+    "reservoir": {
+      "_comments": {
+        "id": "Unique identifier of the reservoir.",
+        "head_m": "Hydraulic head at the water source, in meters."
+      },
+      "id": "RESERVOIR",
+      "head_m": 30.0
+    },
+    "junctions": {
+      "_comments": {
+        "id": "Unique identifier of the junction.",
+        "group": "Consumer group associated with the junction.",
+        "elevation_m": "Node elevation relative to the common vertical datum, in meters.",
+        "base_demand_lps": "Base requested water flow at the node, in liters per second."
+      },
+      "items": [
+        {
+          "id": "A1",
+          "group": "A",
+          "elevation_m": 5.0,
+          "base_demand_lps": 0.06
+        },
+        {
+          "id": "A2",
+          "group": "A",
+          "elevation_m": 12.0,
+          "base_demand_lps": 0.06
+        },
+        {
+          "id": "A3",
+          "group": "A",
+          "elevation_m": 18.0,
+          "base_demand_lps": 0.06
+        },
+        {
+          "id": "B1",
+          "group": "B",
+          "elevation_m": 5.0,
+          "base_demand_lps": 0.06
+        },
+        {
+          "id": "B2",
+          "group": "B",
+          "elevation_m": 12.0,
+          "base_demand_lps": 0.06
+        },
+        {
+          "id": "B3",
+          "group": "B",
+          "elevation_m": 20.0,
+          "base_demand_lps": 0.06
+        }
+      ]
+    },
+    "pipes": {
+      "_comments": {
+        "id": "Unique identifier of the pipe.",
+        "start_node": "Identifier of the node at the start of the pipe.",
+        "end_node": "Identifier of the node at the end of the pipe.",
+        "length_m": "Pipe length, in meters.",
+        "diameter_m": "Internal pipe diameter, in meters.",
+        "roughness_hw": "Hazen-Williams roughness coefficient, used with the Hazen-Williams head loss model."
+      },
+      "items": [
+        {
+          "id": "PIPE_A",
+          "start_node": "A_FEED",
+          "end_node": "A1",
+          "length_m": 500.0,
+          "diameter_m": 0.05,
+          "roughness_hw": 120.0
+        },
+        {
+          "id": "PIPE_A2",
+          "start_node": "A_FEED",
+          "end_node": "A2",
+          "length_m": 500.0,
+          "diameter_m": 0.05,
+          "roughness_hw": 120.0
+        },
+        {
+          "id": "PIPE_A3",
+          "start_node": "A_FEED",
+          "end_node": "A3",
+          "length_m": 500.0,
+          "diameter_m": 0.05,
+          "roughness_hw": 120.0
+        },
+        {
+          "id": "PIPE_B",
+          "start_node": "B_FEED",
+          "end_node": "B1",
+          "length_m": 500.0,
+          "diameter_m": 0.05,
+          "roughness_hw": 120.0
+        },
+        {
+          "id": "PIPE_B2",
+          "start_node": "B_FEED",
+          "end_node": "B2",
+          "length_m": 500.0,
+          "diameter_m": 0.05,
+          "roughness_hw": 120.0
+        },
+        {
+          "id": "PIPE_B3",
+          "start_node": "B_FEED",
+          "end_node": "B3",
+          "length_m": 500.0,
+          "diameter_m": 0.05,
+          "roughness_hw": 120.0
+        }
+      ]
+    },
+    "distribution_junctions": [
+      {
+        "id": "A_FEED",
+        "elevation_m": 5.0
+      },
+      {
+        "id": "B_FEED",
+        "elevation_m": 5.0
+      }
+    ],
+    "valves": {
+      "_comments": {
+        "position_profiles": "Named sets of valve positions and their dimensionless head loss coefficients.",
+        "items": "Valve definitions. Each valve selects a position from its assigned profile for the entire simulation.",
+        "decision_variable": "When false, the valve keeps its configured position and is not a decision variable. Valves without this key are decision variables."
+      },
+      "position_profiles": {
+        "branch_throttle": {
+          "open": 1.0,
+          "restricted": 400.0
+        }
+      },
+      "items": [
+        {
+          "id": "V_A",
+          "start_node": "SUPPLY",
+          "end_node": "A_FEED",
+          "diameter_m": 0.04,
+          "position_profile": "branch_throttle",
+          "position": "open",
+          "decision_variable": true
+        },
+        {
+          "id": "V_B",
+          "start_node": "SUPPLY",
+          "end_node": "B_FEED",
+          "diameter_m": 0.04,
+          "position_profile": "branch_throttle",
+          "position": "restricted",
+          "decision_variable": true
+        }
+      ]
+    },
+    "pump": {
+      "_comments": {
+        "id": "Unique identifier of the pump.",
+        "head_curve_points_lps_m": "Pump curve points. Each pair contains flow in liters per second and the corresponding hydraulic head gain in meters.",
+        "efficiency_ratio": "Fraction of electrical input power converted into hydraulic power.",
+        "energy_price_usd_per_kwh_by_block": "Electricity price in USD per kWh for each pump decision block, ordered from the start of the simulation.",
+        "schedule_by_block": "Default pump commands, one per decision block, used when simulation.py runs this configuration directly. Search and enumeration replace them.",
+        "energy_price_block_hours": "Duration of each electricity price period, in hours. It is independent of the pump decision blocks, so the daily tariff stays the same at any scheduling resolution."
+      },
+      "id": "PUMP_1",
+      "head_curve_points_lps_m": [
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.8,
+          10.0
+        ],
+        [
+          1.6,
+          4.0
+        ]
+      ],
+      "efficiency_ratio": 0.75,
+      "energy_price_usd_per_kwh_by_block": [
+        0.08,
+        0.18,
+        0.18,
+        0.12
+      ],
+      "energy_price_block_hours": 6,
+      "schedule_by_block": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "tank": {
+      "_comments": {
+        "id": "Unique identifier of the storage tank.",
+        "elevation_m": "Elevation of the tank bottom relative to the network datum, in meters.",
+        "diameter_m": "Internal diameter of the cylindrical tank, in meters.",
+        "initial_level_m": "Water depth above the tank bottom at the start of the simulation, in meters.",
+        "minimum_level_m": "Minimum operating water depth above the tank bottom, in meters.",
+        "maximum_level_m": "Maximum operating water depth above the tank bottom, in meters.",
+        "connection_pipe": "Pipe that allows water to flow between the supply junction and the tank."
+      },
+      "id": "TANK_1",
+      "elevation_m": 34.0,
+      "diameter_m": 4.0,
+      "initial_level_m": 2.0,
+      "minimum_level_m": 0.4,
+      "maximum_level_m": 4.0,
+      "connection_pipe": {
+        "_comments": {
+          "id": "Unique identifier of the tank connection pipe.",
+          "length_m": "Pipe length, in meters.",
+          "diameter_m": "Internal pipe diameter, in meters.",
+          "roughness_hw": "Hazen-Williams roughness coefficient."
+        },
+        "id": "PIPE_TANK",
+        "length_m": 50.0,
+        "diameter_m": 0.1,
+        "roughness_hw": 120.0
+      }
+    },
+    "leak": {
+      "_comments": {
+        "node_id": "Identifier of the node where water escapes from the network.",
+        "area_m2": "Area of the leak opening, in square meters.",
+        "discharge_coefficient": "Dimensionless coefficient that accounts for how water flows through the leak opening.",
+        "start_hour": "Elapsed simulation time, in hours, at which the leak begins.",
+        "end_hour": "Elapsed simulation time, in hours, at which the leak stops."
+      },
+      "node_id": "SUPPLY",
+      "area_m2": 1.5e-05,
+      "discharge_coefficient": 0.75,
+      "start_hour": 2.0,
+      "end_hour": 22.0
+    },
+    "demand_pattern": {
+      "_comments": {
+        "id": "Unique identifier of the demand pattern.",
+        "multipliers": "Ordered dimensionless factors applied to base demand. Each factor lasts for the configured demand pattern timestep. The sequence repeats if the simulation extends beyond its length."
+      },
+      "id": "DAILY_DEMAND",
+      "multipliers": [
+        0.4,
+        0.35,
+        0.32,
+        0.32,
+        0.38,
+        0.55,
+        0.85,
+        1.15,
+        1.3,
+        1.2,
+        1.1,
+        1.05,
+        1.0,
+        0.95,
+        0.95,
+        1.05,
+        1.2,
+        1.4,
+        1.5,
+        1.35,
+        1.1,
+        0.85,
+        0.65,
+        0.5
+      ]
+    }
+  },
+  "hydraulics": {
+    "_comments": {
+      "headloss_model": "Equation used to calculate distributed pipe head losses. H-W denotes Hazen-Williams.",
+      "demand_model": "Consumption model. DD prescribes demand independently of pressure; PDD makes delivered demand depend on pressure.",
+      "minimum_pressure_m": "Pressure at or below which delivered demand is zero, in meters of water head.",
+      "required_pressure_m": "Pressure at or above which the full requested demand is delivered, in meters of water head.",
+      "pressure_exponent": "Exponent controlling how the delivered demand fraction varies between minimum and required pressure."
+    },
+    "headloss_model": "H-W",
+    "demand_model": "PDD",
+    "minimum_pressure_m": 0.0,
+    "required_pressure_m": 20.0,
+    "pressure_exponent": 0.5
+  },
+  "evaluation": {
+    "_comments": {
+      "service_pressure_threshold_m": "Minimum consumer pressure classified as sufficient service, in meters of water head. Pressure equal to the threshold is classified as sufficient."
+    },
+    "service_pressure_threshold_m": 15.0
+  },
+  "optimization": {
+    "_comments": {
+      "objectives_by_dm": "Minimized evaluation columns for each decision maker. Every listed column is a separate objective; nothing is aggregated.",
+      "algorithm": "pymoo algorithm (nsga2 or nsga3), population size, offspring per generation (null uses the population size), duplicate elimination, and NSGA-III reference partitions.",
+      "crossover": "Binary crossover (one_point, two_point, uniform, half_uniform) and the probability of applying it to each mating pair.",
+      "mutation": "Bit-flip mutation. individual_probability is the chance that an offspring is mutated at all; gene_probability is the chance that each gene of a mutated offspring flips (null uses min(0.5, 1 / genes)).",
+      "termination": "Search budget counted in unique_simulations, evaluation_requests, or generations, with an optional generation cap. The last generation is shortened so the budget is never exceeded.",
+      "seed": "Random seed for sampling and the genetic operators.",
+      "fairness": "search_mode is diagnostic (local floors are only recorded) or local_floor_constraints (every point must meet both floors during search). The floors are fixed ratios shared by search and final selection.",
+      "final_selection": "Candidates (archive or final_population) and rules (nash, nash_with_floors, local_max_min) applied after search. Nash gains are normalized on the chosen candidate set.",
+      "detailed_outputs": "selected saves full hydraulic tables only for selected solutions; none saves only the compact archive.",
+      "constraint_scales": "Fixed divisors applied to each raw constraint value g before the violations are summed. terminal_storage_m is the usable initial storage (initial minus minimum tank level); each floor is scaled by its own value, so 1.0 means a complete loss of the protected service."
+    },
+    "objectives_by_dm": {
+      "utility": [
+        "pumping_cost_usd",
+        "leakage_volume_m3"
+      ],
+      "group_A": [
+        "group_A__relative_volume_deficit",
+        "group_A__longest_low_pressure_episode_hours",
+        "group_A__low_pressure_exposure_ratio"
+      ],
+      "group_B": [
+        "group_B__relative_volume_deficit",
+        "group_B__longest_low_pressure_episode_hours",
+        "group_B__low_pressure_exposure_ratio"
+      ]
+    },
+    "algorithm": {
+      "name": "nsga2",
+      "pop_size": 60,
+      "n_offsprings": null,
+      "eliminate_duplicates": true,
+      "reference_partitions": null
+    },
+    "crossover": {
+      "name": "two_point",
+      "probability": 0.9
+    },
+    "mutation": {
+      "name": "bitflip",
+      "individual_probability": 1.0,
+      "gene_probability": null
+    },
+    "termination": {
+      "budget_type": "unique_simulations",
+      "budget": 4000,
+      "max_generations": 500
+    },
+    "seed": 1,
+    "fairness": {
+      "search_mode": "diagnostic",
+      "local_service_floors": {
+        "pressure_availability_ratio": 0.55,
+        "volume_service_ratio": 0.85
+      }
+    },
+    "final_selection": {
+      "candidate_set": "archive",
+      "methods": [
+        "nash",
+        "nash_with_floors"
+      ]
+    },
+    "detailed_outputs": "selected",
+    "constraint_scales": {
+      "terminal_storage_m": 1.6,
+      "pressure_availability_ratio": 0.55,
+      "volume_service_ratio": 0.85
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "_comments": {
+    "purpose": "Exact screen of every elevation scenario of run_campaign.py on the small instance. Run with --screen-only.",
+    "scenarios": "all_elevation_scenarios expands to every scenario of run_campaign.make_scenarios(), with unchanged demand."
+  },
+  "screen_config": "config.json",
+  "search_config": "configs/medium.json",
+  "scenarios": "all_elevation_scenarios",
+  "seeds": [],
+  "algorithms": {},
+  "termination": {"budget_type": "unique_simulations", "budget": 800, "max_generations": null}
+}

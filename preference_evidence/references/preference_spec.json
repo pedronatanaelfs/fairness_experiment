@@ -1,0 +1,82 @@
+{
+  "profile_id": "equal_weight_r1_c030",
+  "objectives_by_dm": {
+    "utility": [
+      "pumping_cost_usd",
+      "leakage_volume_m3"
+    ],
+    "group_A": [
+      "group_A__relative_volume_deficit",
+      "group_A__longest_low_pressure_episode_hours",
+      "group_A__low_pressure_exposure_ratio"
+    ],
+    "group_B": [
+      "group_B__relative_volume_deficit",
+      "group_B__longest_low_pressure_episode_hours",
+      "group_B__low_pressure_exposure_ratio"
+    ]
+  },
+  "weights": {
+    "utility": {
+      "pumping_cost_usd": 0.5,
+      "leakage_volume_m3": 0.5
+    },
+    "group_A": {
+      "group_A__relative_volume_deficit": 0.3333333333333333,
+      "group_A__longest_low_pressure_episode_hours": 0.3333333333333333,
+      "group_A__low_pressure_exposure_ratio": 0.3333333333333333
+    },
+    "group_B": {
+      "group_B__relative_volume_deficit": 0.3333333333333333,
+      "group_B__longest_low_pressure_episode_hours": 0.3333333333333333,
+      "group_B__low_pressure_exposure_ratio": 0.3333333333333333
+    }
+  },
+  "ideal": {
+    "pumping_cost_usd": 0.07109560181934625,
+    "leakage_volume_m3": 14.08812798391828,
+    "group_A__relative_volume_deficit": 0.001109275786784103,
+    "group_A__longest_low_pressure_episode_hours": 0.0,
+    "group_A__low_pressure_exposure_ratio": 0.0,
+    "group_B__relative_volume_deficit": 0.001109275786784103,
+    "group_B__longest_low_pressure_episode_hours": 0.0,
+    "group_B__low_pressure_exposure_ratio": 0.0
+  },
+  "nadir": {
+    "pumping_cost_usd": 0.3313852817793627,
+    "leakage_volume_m3": 22.50437128154011,
+    "group_A__relative_volume_deficit": 0.36136734568379314,
+    "group_A__longest_low_pressure_episode_hours": 24.0,
+    "group_A__low_pressure_exposure_ratio": 0.33333333333333337,
+    "group_B__relative_volume_deficit": 0.36136734568379314,
+    "group_B__longest_low_pressure_episode_hours": 24.0,
+    "group_B__low_pressure_exposure_ratio": 0.4027777777777778
+  },
+  "aspirations": {
+    "utility": 1.0,
+    "group_A": 1.0,
+    "group_B": 1.0
+  },
+  "concessions": {
+    "utility": 0.3,
+    "group_A": 0.3,
+    "group_B": 0.3
+  },
+  "pressure_floor": 0.55,
+  "volume_floor": 0.85,
+  "outside_policy": "clip_and_flag",
+  "score_name": "score_pref_nash",
+  "disagreement_rule": "reservation",
+  "tie_break": "smallest_decision_id_among_tied_max_score",
+  "notes": "Equal weights within each DM. Aspiration r_m = 1 for every DM (best on the clipped calibration scale). Admissible concession c_m is the same for every DM. Disagreement d_m = r_m - c_m. Selection score is the product of max(u_m - d_m, 0). Values outside [ideal, nadir] are clipped to the scale and flagged.",
+  "reservations": {
+    "utility": 0.7,
+    "group_A": 0.7,
+    "group_B": 0.7
+  },
+  "disagreements": {
+    "utility": 0.7,
+    "group_A": 0.7,
+    "group_B": 0.7
+  }
+}

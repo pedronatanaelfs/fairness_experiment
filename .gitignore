@@ -1,0 +1,23 @@
+# Python bytecode and cache directories
+__pycache__/
+*.py[cod]
+
+# Local virtual environments
+.venv/
+venv/
+
+# Local environment variables
+.env
+
+# Generated experiment outputs
+/results/*
+!/results/.gitkeep
+
+# EPANET/WNTR scratch files
+temp.bin
+temp.inp
+temp.rpt
+
+# Operating system files
+.DS_Store
+Thumbs.db

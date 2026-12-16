@@ -1,0 +1,111 @@
+{
+  "_comments": {
+    "purpose": "Frozen confirmation design for synthetic DM utilities, admissible concessions, and local service floors. Declared before confirmation searches. Exploratory tuning used only the completed 2026-12-09 pilot archives.",
+    "synthetic_preferences": "Assumed experimental inputs, not elicited stakeholder preferences. Distinct from the retrospective concession-gamma indicator.",
+    "calibration": "Independent set: small screens plus unique tank-feasible chromosomes from the pilot medium NSGA-II archives of the four scenarios. Confirmation searches are not used to rebuild references.",
+    "search_modes": "baseline is diagnostic NSGA-II (tank constraint only). search_floors adds local floors during search. search_both adds floors and DM concession constraints during search. All use conventional pymoo g<=0 handling, not a novel algorithm.",
+    "variants": "Four post-hoc selection rules on the diagnostic archive plus two matched search-and-select placements. Placement comparisons share the same utility mapping, eligibility, and score.",
+    "sensitivity": "Post-hoc only. Search-time enforcement uses the primary profile. Floors vary as coupled (pressure, volume) pairs.",
+    "reuse": "NSGA-II baseline and search_floors seeds 1-3 of the listed scenarios are reused from the named pilot campaign. They are not resimulated.",
+    "budget": "Equal unique-simulation budget. Last generation is shortened. Per-run caches preserve evaluation order; caches are not shared across runs.",
+    "seeds": "Ten declared seeds. Seeds are not selected for favorable outcomes.",
+    "scenarios": "Easy (reference), difficult (redistribute_B3_6, redistribute_A3_B3_6), optional stress (redistribute_B3_8)."
+  },
+  "screen_config": "config.json",
+  "search_config": "configs/medium.json",
+  "preference_spec": "preference_evidence/references/preference_spec.json",
+  "reuse_campaign": "results/search_campaign_20261209T133600_246030Z",
+  "reuse_modes": [
+    "baseline",
+    "search_floors"
+  ],
+  "reuse_seeds": [
+    1,
+    2,
+    3
+  ],
+  "reuse_algorithm": "nsga2",
+  "scenarios": [
+    {
+      "name": "reference",
+      "elevations": "reference",
+      "demand_scale": 1.0
+    },
+    {
+      "name": "redistribute_B3_6",
+      "elevations": "redistribute_B3_6",
+      "demand_scale": 1.0
+    },
+    {
+      "name": "redistribute_A3_B3_6",
+      "elevations": "redistribute_A3_B3_6",
+      "demand_scale": 1.0
+    },
+    {
+      "name": "redistribute_B3_8",
+      "elevations": "redistribute_B3_8",
+      "demand_scale": 1.0
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "algorithms": {
+    "nsga2": {
+      "name": "nsga2",
+      "pop_size": 40,
+      "reference_partitions": null
+    }
+  },
+  "termination": {
+    "budget_type": "unique_simulations",
+    "budget": 800,
+    "max_generations": null
+  },
+  "constraint_scale_dm_utility": 1.0,
+  "primary_concessions": {
+    "utility": 0.3,
+    "group_A": 0.3,
+    "group_B": 0.3
+  },
+  "primary_floors": {
+    "pressure_availability_ratio": 0.55,
+    "volume_service_ratio": 0.85
+  },
+  "sensitivity": {
+    "concessions": [
+      0.15,
+      0.3,
+      0.5
+    ],
+    "floors": [
+      {
+        "pressure_availability_ratio": 0.45,
+        "volume_service_ratio": 0.75
+      },
+      {
+        "pressure_availability_ratio": 0.55,
+        "volume_service_ratio": 0.85
+      },
+      {
+        "pressure_availability_ratio": 0.65,
+        "volume_service_ratio": 0.95
+      }
+    ],
+    "note": "Coupled floor variation: both pressure and volume change together. Sensitivity is applied only at final selection."
+  },
+  "active_search_modes": [
+    "baseline",
+    "search_floors",
+    "search_both"
+  ]
+}

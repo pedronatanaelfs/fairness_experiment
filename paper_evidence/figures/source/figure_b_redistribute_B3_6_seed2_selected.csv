@@ -1,0 +1,5 @@
+variant,selection_status,chromosome,search_mode,pumping_cost_usd,worst_pressure_availability_ratio,worst_volume_service_ratio,meets_all_local_floors
+baseline,selected,b11111111111111101000110001,baseline,0.2703348562237095,0.25,0.8343995307607426,False
+posthoc_floors,selected,b11111111111111111111111110,baseline,0.3301078410259997,0.625,0.8834843741947283,True
+search_floors,selected,b11111111111111111111101100,search_floors,0.32701647449681537,0.5520833333333333,0.8776987041933223,True
+search_floors_nash,selected,b10111111110111111100100001,search_floors,0.27627915858016056,0.1875,0.828113731658681,False

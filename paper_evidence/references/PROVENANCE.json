@@ -1,0 +1,20 @@
+{
+  "campaign": "/media/pedro/Acer/Users/pedro/Documents/Doutorado/Projeto de Pesquisa/fairness_experiment/results/search_campaign_20261209T133600_246030Z",
+  "reference_rule": "Per scenario, concatenate the 12 search archives (2 algorithms x 2 search modes x 3 seeds), drop duplicate chromosomes (first occurrence kept), keep tank-feasible rows, then compute per-DM min/max scaling, individual Pareto fronts, gains_from_front and concession_components.",
+  "retrospective": true,
+  "runs_per_scenario": "2 algorithms x 2 search modes x 3 seeds = 12 archives",
+  "duplicate_chromosomes": "drop_duplicates keeps the first concatenated occurrence",
+  "eligible_rows": "status == simulated and meets_terminal_storage_requirement",
+  "gains": "rank_decisions.gains_from_front on each DM's individual front in the eligible set",
+  "concessions": "analyze_concessions.concession_components; delta from other DMs' fronts",
+  "not_used_during_search": true,
+  "files": {
+    "reference": "references/reference.csv",
+    "uplift_A3_0_B3_2": "references/uplift_A3_0_B3_2.csv",
+    "redistribute_B3_4": "references/redistribute_B3_4.csv",
+    "redistribute_B3_4_demand_1.1": "references/redistribute_B3_4_demand_1.1.csv",
+    "redistribute_B3_6": "references/redistribute_B3_6.csv",
+    "redistribute_A3_B3_6": "references/redistribute_A3_B3_6.csv",
+    "redistribute_B3_8": "references/redistribute_B3_8.csv"
+  }
+}

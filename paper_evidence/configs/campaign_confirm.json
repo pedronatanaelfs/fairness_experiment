@@ -1,0 +1,28 @@
+{
+  "_comments": {
+    "purpose": "Focused confirmation of the pilot with additional seeds. Do not rebuild shared references; score new archives against paper_evidence/references/.",
+    "screen_config": "Unused if screening CSVs are reused from the pilot; kept identical so objectives, floors and scales match.",
+    "search_config": "Same medium instance as the pilot.",
+    "scenarios": "Same seven scenarios as configs/campaign_pilot.json.",
+    "seeds": "New seeds, disjoint from the pilot {1,2,3}.",
+    "algorithms": "NSGA-II only; same population size and eight objectives.",
+    "termination": "Same unique-simulation budget as the pilot.",
+    "scoring": "After the searches finish, score winners with: python make_paper_evidence.py --score-against paper_evidence/references --campaign-dir <new_dir>"
+  },
+  "screen_config": "config.json",
+  "search_config": "configs/medium.json",
+  "scenarios": [
+    {"name": "reference", "elevations": "reference", "demand_scale": 1.0},
+    {"name": "uplift_A3_0_B3_2", "elevations": "uplift_A3_0_B3_2", "demand_scale": 1.0},
+    {"name": "redistribute_B3_4", "elevations": "redistribute_B3_4", "demand_scale": 1.0},
+    {"name": "redistribute_B3_4_demand_1.1", "elevations": "redistribute_B3_4", "demand_scale": 1.1},
+    {"name": "redistribute_B3_6", "elevations": "redistribute_B3_6", "demand_scale": 1.0},
+    {"name": "redistribute_A3_B3_6", "elevations": "redistribute_A3_B3_6", "demand_scale": 1.0},
+    {"name": "redistribute_B3_8", "elevations": "redistribute_B3_8", "demand_scale": 1.0}
+  ],
+  "seeds": [4, 5, 6, 7, 8],
+  "algorithms": {
+    "nsga2": {"name": "nsga2", "pop_size": 40, "reference_partitions": null}
+  },
+  "termination": {"budget_type": "unique_simulations", "budget": 800, "max_generations": null}
+}

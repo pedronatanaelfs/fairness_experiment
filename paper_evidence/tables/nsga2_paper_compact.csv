@@ -1,0 +1,7 @@
+scenario,variant,variant_label,selected_meeting_floors,compliant_candidates,sims_to_first_compliant,selected_pumping_cost_usd
+redistribute_B3_6,baseline,Baseline + unrestricted Nash,0/3,"2, 1, 4","592, 730, 436","0.250, 0.270, 0.245"
+redistribute_B3_6,posthoc_floors,Same archive + restricted Nash,3/3,"2, 1, 4","592, 730, 436","0.327, 0.330, 0.327"
+redistribute_B3_6,search_floors,Floor-constrained search + restricted Nash,3/3,"8, 9, 8","296, 386, 396","0.327, 0.327, 0.327"
+redistribute_A3_B3_6,baseline,Baseline + unrestricted Nash,0/3,"1, 5, 4","739, 422, 275","0.293, 0.293, 0.299"
+redistribute_A3_B3_6,posthoc_floors,Same archive + restricted Nash,3/3,"1, 5, 4","739, 422, 275","0.325, 0.321, 0.325"
+redistribute_A3_B3_6,search_floors,Floor-constrained search + restricted Nash,3/3,"10, 11, 9","338, 290, 403","0.321, 0.321, 0.325"

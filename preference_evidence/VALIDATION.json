@@ -1,0 +1,10 @@
+{
+  "search_floors_feasible_matches_tank_and_floors": true,
+  "concession_g_matches_u_on_sample": true,
+  "archive": "redistribute_B3_6/nsga2_search_floors_seed1",
+  "unique_simulations": 800,
+  "outside_calibration_tank_feasible": 0,
+  "meets_dm_concessions": 0,
+  "joint_eligible_pref_nash_both": 0,
+  "new_hydraulic_simulations": 0
+}

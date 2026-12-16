@@ -1,0 +1,12 @@
+{
+  "benchmark_scenario": "reference",
+  "benchmark_unique_simulations": 40,
+  "benchmark_wall_seconds": 3.0120471790014562,
+  "seconds_per_unique_simulation": 0.07530117947503641,
+  "workers": 16,
+  "new_searches_if_all_run": 96,
+  "budget": 800,
+  "estimated_serial_hours": 1.60642516213411,
+  "estimated_parallel_hours": 0.10040157263338187,
+  "note": "Estimate from one 40-evaluation search_both run on the first scenario. Not a confirmation result."
+}

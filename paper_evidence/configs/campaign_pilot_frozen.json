@@ -1,0 +1,72 @@
+{
+  "_comments": {
+    "purpose": "Pilot comparison of baseline search, post-hoc floor selection and floor-constrained search.",
+    "screen_config": "Small instance enumerated exactly for every scenario. Its decisions embed in the search instance.",
+    "search_config": "Instance searched by every run. Objectives, floors, constraint scales and final-selection rules come from it.",
+    "scenarios": "elevations names a scenario of run_campaign.make_scenarios(); demand_scale multiplies every base demand. Tariffs and all other settings are unchanged.",
+    "algorithms": "Overrides of optimization.algorithm for each compared algorithm. Both use the same eight objectives and budget.",
+    "termination": "Budget of every search run; it is never exceeded.",
+    "selection": "Chosen before any search: two controls, three mean-preserving redistributions, one with a 10% demand increase, and one where the small instance has no acceptable decision."
+  },
+  "screen_config": "config.json",
+  "search_config": "configs/medium.json",
+  "scenarios": [
+    {
+      "name": "reference",
+      "elevations": "reference",
+      "demand_scale": 1.0
+    },
+    {
+      "name": "uplift_A3_0_B3_2",
+      "elevations": "uplift_A3_0_B3_2",
+      "demand_scale": 1.0
+    },
+    {
+      "name": "redistribute_B3_4",
+      "elevations": "redistribute_B3_4",
+      "demand_scale": 1.0
+    },
+    {
+      "name": "redistribute_B3_4_demand_1.1",
+      "elevations": "redistribute_B3_4",
+      "demand_scale": 1.1
+    },
+    {
+      "name": "redistribute_B3_6",
+      "elevations": "redistribute_B3_6",
+      "demand_scale": 1.0
+    },
+    {
+      "name": "redistribute_A3_B3_6",
+      "elevations": "redistribute_A3_B3_6",
+      "demand_scale": 1.0
+    },
+    {
+      "name": "redistribute_B3_8",
+      "elevations": "redistribute_B3_8",
+      "demand_scale": 1.0
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "algorithms": {
+    "nsga2": {
+      "name": "nsga2",
+      "pop_size": 40,
+      "reference_partitions": null
+    },
+    "nsga3": {
+      "name": "nsga3",
+      "pop_size": 40,
+      "reference_partitions": 2
+    }
+  },
+  "termination": {
+    "budget_type": "unique_simulations",
+    "budget": 800,
+    "max_generations": null
+  }
+}
